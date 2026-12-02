@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Unlock BD - Admin Login</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#101827,#251344);
+  font-family:Arial,sans-serif;
+  color:white;
+  padding:20px
+}
+.login-box{
+  width:100%;
+  max-width:380px;
+  padding:30px;
+  border-radius:20px;
+  background:#ffffff12;
+  border:1px solid #ffffff25;
+  box-shadow:0 20px 60px #0005
+}
+.logo{
+  text-align:center;
+  font-size:40px;
+  margin-bottom:10px
+}
+h2{text-align:center;margin:10px 0}
+.subtitle{
+  text-align:center;
+  color:#c5c5d8;
+  margin-bottom:25px
+}
+label{display:block;margin:15px 0 7px}
+input{
+  width:100%;
+  padding:13px;
+  border:1px solid #ffffff30;
+  border-radius:10px;
+  background:#ffffff10;
+  color:white;
+  font-size:16px
+}
+button{
+  width:100%;
+  padding:14px;
+  margin-top:22px;
+  border:0;
+  border-radius:10px;
+  background:#8257ff;
+  color:white;
+  font-size:16px;
+  font-weight:bold
+}
+button:disabled{opacity:.6}
+#message{
+  margin-top:15px;
+  text-align:center;
+  color:#ffb4b4;
+  overflow-wrap:anywhere
+}
+</style>
+</head>
+<body>
+<div class="login-box">
+  <div class="logo">▶️</div>
+  <h2>Video Unlock BD</h2>
+  <p class="subtitle">Admin Panel Login</p>
+
+  <form id="loginForm">
+    <label for="email">Admin Email</label>
+    <input id="email" type="email"
+      placeholder="Enter admin email" required>
+
+    <label for="password">Password</label>
+    <input id="password" type="password"
+      placeholder="Enter password" required>
+
+    <button id="loginBtn" type="submit">Login</button>
+    <div id="message"></div>
+  </form>
+</div>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "PASTE_API_KEY",
+  authDomain: "video-unlock-8f3db.firebaseapp.com",
+  projectId: "video-unlock-8f3db",
+  appId: "PASTE_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const form = document.getElementById("loginForm");
+const message = document.getElementById("message");
+const button = document.getElementById("loginBtn");
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  message.textContent = "";
+  button.disabled = true;
+  button.textContent = "Logging in...";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+
+    message.style.color = "#a7ffb0";
+    message.textContent = "Login successful!";
+
+  } catch (error) {
+    message.style.color = "#ffb4b4";
+    message.textContent = "Login failed: " + error.message;
+  }
+
+  button.disabled = false;
+  button.textContent = "Login";
+});
+</script>
+</body>
+</html>
